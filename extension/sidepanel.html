@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>YouTube Transcript Extractor</title>
+  <link rel="stylesheet" href="sidepanel.css">
+  <script type="module" src="sidepanel.js"></script>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 48 36"><rect x="1" y="2" width="46" height="32" rx="10" fill="#ff0033"/><path d="M20 11v14l12-7z" fill="white"/></svg>
+      </div>
+      <h1>YouTube Transcript <span>Extractor</span></h1>
+    </header>
+
+    <section class="card source" aria-labelledby="video-heading">
+      <h2 id="video-heading">Current video</h2>
+      <p id="video" class="video" aria-live="polite">Checking the active tab…</p>
+      <button id="get" class="primary" type="button" disabled>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></svg><span id="get-label">Get Transcript</span>
+      </button>
+      <div id="loading" class="loading" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="loading-label" role="status"></span>
+        <button id="cancel" type="button">Cancel</button>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+
+    <section id="result" aria-labelledby="transcript-heading" hidden>
+      <dl class="stats">
+        <div class="card stat"><dt>Extraction time</dt><dd id="elapsed"></dd></div>
+        <div class="card stat"><dt>Character count</dt><dd id="characters"></dd></div>
+        <div class="card stat"><dt>Language</dt><dd id="language"></dd></div>
+      </dl>
+      <div class="card transcript-card">
+        <h2 id="transcript-heading" tabindex="-1">Transcript</h2>
+        <p class="video">From <a id="result-video" target="_blank" rel="noopener"></a></p>
+        <button id="copy" class="primary" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+          <span id="copy-label">Copy Transcript</span>
+        </button>
+        <textarea id="transcript" readonly aria-labelledby="transcript-heading"></textarea>
+        <p id="copy-status" role="status"></p>
+      </div>
+      <button id="reset" type="button">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2.3 5.7M4 5v6h6"/></svg> Get Another Transcript
+      </button>
+    </section>
+  </main>
+</body>
+</html>
