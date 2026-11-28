@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>YouTube Transcript Extractor</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='2' y='8' width='44' height='32' rx='10' fill='%23ff0033'/%3E%3Cpath d='M20 16v16l13-8z' fill='white'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 48 36">
+            <rect x="1" y="2" width="46" height="32" rx="10" fill="#ff0033" />
+            <path d="M20 11v14l12-7z" fill="#fff" />
+          </svg>
+        </div>
+        <h1>YouTube Transcript <span>Extractor</span></h1>
+        <p>Paste a YouTube link</p>
+      </header>
+
+      <form class="card form-card" id="extract-form">
+        <label for="url">YouTube URL</label>
+        <div class="input-row">
+          <div class="input-wrap">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                d="M10 13a4 4 0 0 0 6 .5l4-4a4 4 0 0 0-5.7-5.7l-2 2M14 11a4 4 0 0 0-6-.5l-4 4a4 4 0 0 0 5.7 5.7l2-2"
+              />
+            </svg>
+            <input
+              id="url"
+              name="url"
+              type="text"
+              inputmode="url"
+              placeholder="https://www.youtube.com/watch?v=…"
+              maxlength="4096"
+              required
+              autofocus
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button id="paste" class="quiet" type="button">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <rect x="8" y="3" width="8" height="4" rx="1" />
+                <path
+                  d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"
+                />
+              </svg>
+              Paste
+            </button>
+          </div>
+          <button id="submit" class="primary" type="submit">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M5 6h14M5 12h14M5 18h9" />
+            </svg>
+            Get Transcript
+          </button>
+        </div>
+        <div class="status-line">
+          <span id="spinner" class="spinner" aria-hidden="true" hidden></span>
+          <span id="status" role="status"></span>
+        </div>
+      </form>
+
+      <section id="result" aria-labelledby="transcript-heading" hidden>
+        <dl class="stats">
+          <div class="card stat">
+            <dt>Extraction time</dt>
+            <dd id="elapsed"></dd>
+          </div>
+          <div class="card stat">
+            <dt>Character count</dt>
+            <dd id="characters"></dd>
+          </div>
+          <div class="card stat">
+            <dt>Transcript language</dt>
+            <dd id="language"></dd>
+          </div>
+        </dl>
+        <div class="card transcript-card">
+          <div class="transcript-header">
+            <h2 id="transcript-heading" tabindex="-1">Transcript</h2>
+            <button id="copy" class="primary" type="button">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <rect x="8" y="8" width="12" height="12" rx="2" />
+                <path
+                  d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"
+                />
+              </svg>
+              <span id="copy-label">Copy Transcript</span>
+            </button>
+          </div>
+          <textarea
+            id="transcript"
+            aria-labelledby="transcript-heading"
+            readonly
+          ></textarea>
+          <p id="copy-status" role="status"></p>
+        </div>
+        <button id="reset" class="secondary" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M4 11a8 8 0 1 1 2.3 5.7M4 5v6h6" />
+          </svg>
+          Get Another Transcript
+        </button>
+      </section>
+    </main>
+  </body>
+</html>
